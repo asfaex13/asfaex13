@@ -29,13 +29,14 @@ jobs:
           xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100
           xcrun simctl install "$UDID" /tmp/dd/Build/Products/Debug-iphonesimulator/MolarMassBench.app
           mkdir -p /tmp/shots
+          sleep 90   # let first-boot notifications pass
           for t in 0 1 2 3; do
             xcrun simctl launch --terminate-running-process "$UDID" com.asfaex13.molarmassbench -tab $t
             sleep 12
-            xcrun simctl io "$UDID" screenshot /tmp/shots/$t.png
+            xcrun simctl io "$UDID" screenshot --type=jpeg /tmp/shots/$t.jpg   # App Store Connect refuses alpha
             xcrun simctl spawn "$UDID" launchctl list | grep -q molarmassbench || { echo "::error::App is not running on tab $t"; exit 1; }
           done
-          sips -g pixelWidth -g pixelHeight /tmp/shots/0.png
+          sips -g pixelWidth -g pixelHeight /tmp/shots/0.jpg
       - uses: actions/upload-artifact@v4
         if: always()
         with:

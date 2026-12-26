@@ -6,10 +6,11 @@ struct NumberRow: View {
     let title: String
     @Binding var text: String
     var body: some View {
-        LabeledContent(title) {
+        LabeledContent {
             TextField("0", text: $text).keyboardType(.decimalPad).multilineTextAlignment(.trailing).monospacedDigit()
+                .frame(minWidth: 60, idealWidth: 90, maxWidth: 110)
                 .accessibilityLabel(title)
-        }
+        } label: { Text(title).fixedSize(horizontal: false, vertical: true) }
     }
 }
 
@@ -64,13 +65,13 @@ struct ShareBar: View {
     }
 }
 
-func formulaText(_ f: String) -> AttributedString {
+func formulaText(_ f: String, subscripts: Font = .callout) -> AttributedString {
     var out = AttributedString(), prev: Character = "·", sub = false
     for c in f {
         let digit = c == "." || c.isNumber
         sub = digit && (sub || prev.isLetter || ")]}".contains(prev))
         var a = AttributedString(String(c))
-        if sub { a.font = .callout; a.baselineOffset = -5 }
+        if sub { a.font = subscripts; a.baselineOffset = -4 }
         out += a; prev = c
     }
     return out

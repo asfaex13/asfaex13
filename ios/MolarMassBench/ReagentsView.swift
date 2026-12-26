@@ -10,7 +10,7 @@ struct ReagentsView: View {
         NavigationStack {
             Form {
                 Section {
-                    NumberRow(title: "First reagent, as weighed (g)", text: $store.s.scale)
+                    NumberRow(title: "First reagent, weighed (g)", text: $store.s.scale)
                 } footer: { Text("The first reagent sets the scale. The amounts already loaded are placeholders, not a procedure.") }
                 Section {
                     ForEach($store.s.reagents) { $r in
@@ -22,7 +22,7 @@ struct ReagentsView: View {
                 } header: { Text("Reagents") } footer: { Text("Tap a reagent to edit it. Use Edit to reorder or delete.") }
                 Section {
                     FormulaField(title: "Product", text: $store.s.product)
-                    NumberRow(title: "Mol per mol first reagent", text: $store.s.productRatio)
+                    NumberRow(title: "Mol per mol reagent 1", text: $store.s.productRatio)
                     NumberRow(title: "Mass obtained (g)", text: $store.s.obtained)
                     ResultRow(title: "Theoretical yield", value: theory.map { Chem.format($0) + " g" } ?? "–")
                     if let theory, let got = Chem.number(store.s.obtained) { ResultRow(title: "Yield", value: String(format: "%.1f%%", got / theory * 100)) }

@@ -38,7 +38,7 @@ struct CompoundsView: View {
     private func line(_ n: String, _ f: String) -> some View {
         LabeledContent {
             Text((try? Chem.parse(f)).map { String(format: "%.3f", $0.mass) } ?? "–").monospacedDigit()
-        } label: { Text(n); Text(formulaText(f)) }
+        } label: { Text(n); Text(formulaText(f, subscripts: .caption2)) }
     }
     private func save() {
         let n = name.trimmingCharacters(in: .whitespaces)
